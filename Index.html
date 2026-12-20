@@ -1,1 +1,778 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081426">
+<title>FOR MAMA | A Little Gift</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #081426;
+  color: #edf3ff;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#8eaddd 1px, transparent 1px);
+  background-size: 75px 75px, 110px 110px;
+  opacity: .25;
+  animation: starMove 35s linear infinite;
+}
+
+@keyframes starMove {
+  to {
+    background-position: 200px 300px, -200px 150px;
+  }
+}
+
+.page {
+  min-height: 100vh;
+  display: none;
+  padding: 35px 20px;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.page.active {
+  display: flex;
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content {
+  width: 100%;
+  max-width: 520px;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  color: #b9c9e4;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-size: clamp(38px, 10vw, 65px);
+  color: #e6d4a8;
+  font-weight: normal;
+  margin-bottom: 18px;
+}
+
+h2 {
+  color: #e6d4a8;
+  font-weight: normal;
+  margin-bottom: 20px;
+}
+
+p {
+  color: #bdcce1;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.btn {
+  margin-top: 30px;
+  padding: 14px 30px;
+  border-radius: 30px;
+  background: linear-gradient(135deg,#e4d3a6,#ad925e);
+  color: #10203a;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.btn:active {
+  transform: scale(.94);
+}
+
+.btn:hover {
+  box-shadow: 0 0 25px #d4bd7a66;
+}
+
+.music {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 10;
+  padding: 10px 14px;
+  border-radius: 25px;
+  color: #e5d3a7;
+  background: #1a2b45;
+  border: 1px solid #647b9e;
+  font-size: 12px;
+}
+
+/* MINI GAME */
+
+.game-box {
+  width: 100%;
+  max-width: 430px;
+  margin: 25px auto 0;
+  padding: 22px 15px;
+  border: 1px solid #526987;
+  background: #11223a;
+  border-radius: 22px;
+  box-shadow: 0 15px 50px #0005;
+}
+
+.progress {
+  height: 4px;
+  background: #30435e;
+  border-radius: 10px;
+  margin: 18px 0 25px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #e3d0a1;
+  transition: .4s;
+}
+
+.question {
+  min-height: 65px;
+  font-size: 19px;
+  line-height: 1.5;
+  color: #f0f4fc;
+}
+
+.arena {
+  height: 210px;
+  position: relative;
+  margin-top: 15px;
+  overflow: hidden;
+  border-radius: 15px;
+  background: #0b192e;
+  border: 1px solid #2d4565;
+}
+
+.answer {
+  position: absolute;
+  width: 43%;
+  min-height: 55px;
+  padding: 12px 8px;
+  border-radius: 14px;
+  color: white;
+  background: #294766;
+  border: 1px solid #6a85a5;
+  font-size: 13px;
+  line-height: 1.4;
+  animation: float 2.8s ease-in-out infinite;
+  transition: left .25s ease, top .25s ease;
+}
+
+.answer:active {
+  transform: scale(.96);
+}
+
+#correct {
+  left: 4%;
+  top: 20%;
+  background: #294c70;
+}
+
+#wrong {
+  left: 53%;
+  top: 58%;
+  background: #35445b;
+  animation-delay: .8s;
+}
+
+@keyframes float {
+  0%,100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-11px);
+  }
+}
+
+#feedback {
+  margin-top: 18px;
+  min-height: 25px;
+  color: #e5d3a7;
+  font-size: 13px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+  width: 230px;
+  height: 150px;
+  background: #263e5d;
+  margin: 35px auto;
+  position: relative;
+  border-radius: 5px;
+  box-shadow: 0 15px 40px #0006;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 115px solid transparent;
+  border-right: 115px solid transparent;
+  border-top: 85px solid #496486;
+  z-index: 2;
+}
+
+.seal {
+  position: absolute;
+  top: 65px;
+  left: 93px;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #c7a66a;
+  color: #17263d;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+/* LETTER */
+
+.letter {
+  text-align: left;
+  background: #14243b;
+  border: 1px solid #657b98;
+  border-radius: 15px;
+  padding: 25px;
+  line-height: 1.9;
+  color: #e0e8f5;
+  white-space: pre-wrap;
+  min-height: 250px;
+  font-size: 15px;
+  box-shadow: 0 15px 40px #0003;
+}
+
+.signature {
+  color: #e4d2a5;
+  margin-top: 20px;
+  text-align: right;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* FINAL */
+
+.glow {
+  font-size: 60px;
+  margin-bottom: 20px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 20px #d6c18b);
+  }
+}
+
+.hidden {
+  display: none !important;
+}
+
+footer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  text-align: center;
+  color: #8194b0;
+  font-size: 10px;
+  line-height: 2;
+  letter-spacing: 1px;
+  padding: 20px 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<button class="music" id="musicBtn" onclick="toggleMusic()">
+  ♫ MUSIC: OFF
+</button>
+
+<!-- OPENING -->
+
+<section class="page active" id="opening">
+  <div class="content">
+    <div class="eyebrow">
+      A SPECIAL GIFT FOR SOMEONE SPECIAL
+    </div>
+
+    <h1>For Mama.</h1>
+
+    <p>
+      A little surprise,<br>
+      made with love.
+    </p>
+
+    <button class="btn" onclick="startGame()">
+      OPEN MY GIFT
+    </button>
+  </div>
+</section>
+
+<!-- MINI GAME -->
+
+<section class="page" id="game">
+  <div class="content">
+    <div class="eyebrow">A LITTLE CHALLENGE</div>
+
+    <h2>MAMA'S LITTLE CHALLENGE</h2>
+
+    <div class="game-box">
+      <p id="number">QUESTION 01 / 03</p>
+
+      <div class="progress">
+        <div class="progress-bar" id="progress"></div>
+      </div>
+
+      <div class="question" id="question">
+        Apa hadiah terbesar yang ingin diberikan anak Mama?
+      </div>
+
+      <div class="arena" id="arena">
+
+        <button
+          class="answer"
+          id="correct"
+          onclick="rightAnswer()">
+          A. Kebahagiaan ❤️
+        </button>
+
+        <button
+          class="answer"
+          id="wrong"
+          onclick="wrongAnswer()">
+          B. Uang satu triliun 🗿
+        </button>
+
+      </div>
+
+      <div id="feedback">
+        Choose the correct answer.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PASSED -->
+
+<section class="page" id="passed">
+  <div class="content">
+    <div class="eyebrow">ALL CHALLENGES COMPLETED</div>
+
+    <h1 style="font-size:48px">
+      YOU PASSED!
+    </h1>
+
+    <p>
+      Congratulations, Mama.<br>
+      Your little surprise is waiting.
+    </p>
+
+    <button class="btn" onclick="showPage('envelope')">
+      CONTINUE
+    </button>
+  </div>
+</section>
+
+<!-- ENVELOPE -->
+
+<section class="page" id="envelope">
+  <div class="content">
+    <div class="eyebrow">SOMETHING FOR YOU</div>
+
+    <h2>A LETTER FOR MAMA</h2>
+
+    <div class="envelope">
+      <div class="seal">♥</div>
+    </div>
+
+    <p>
+      There's something I've always wanted to say...
+    </p>
+
+    <button class="btn" onclick="openLetter()">
+      OPEN THE LETTER
+    </button>
+  </div>
+</section>
+
+<!-- LETTER -->
+
+<section class="page" id="letter">
+  <div class="content">
+
+    <!-- REVISED PUBLIC MESSAGE LABEL -->
+
+    <div class="eyebrow">
+      A MESSAGE FROM YOUR CHILD
+    </div>
+
+    <div class="letter" id="letterText"></div>
+
+    <!-- REVISED SIGNATURE -->
+
+    <div class="signature hidden" id="signature">
+      With love,<br>
+      Your child.
+    </div>
+
+    <button
+      class="btn hidden"
+      id="letterNext"
+      onclick="showPage('final')">
+      ONE LAST THING
+    </button>
+
+  </div>
+</section>
+
+<!-- FINAL -->
+
+<section class="page" id="final">
+  <div class="content">
+    <div class="glow">✦</div>
+
+    <div class="eyebrow">
+      DECEMBER 22, 2026
+    </div>
+
+    <h1 style="font-size:43px">
+      HAPPY<br>MOTHER'S DAY
+    </h1>
+
+    <p>I LOVE YOU, MAMA.</p>
+
+    <br>
+
+    <p>Thank you for everything.</p>
+
+    <button class="btn" onclick="showPage('closing')">
+      FINISH
+    </button>
+  </div>
+</section>
+
+<!-- CLOSING -->
+
+<section class="page" id="closing">
+  <div class="content">
+    <div class="eyebrow">
+      A LITTLE GIFT, A BIG MEANING
+    </div>
+
+    <h1 style="font-size:45px">
+      For Mama.
+    </h1>
+
+    <p>
+      No matter what happens,<br>
+      you will always be special.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  © 2026 KEN. All Rights Reserved.<br>
+  FROM N.E.X.T COMMUNITY<br>
+  A LITTLE GIFT MADE WITH LOVE FOR MAMA.
+</footer>
+
+<script>
+
+/* PAGE NAVIGATION */
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  window.scrollTo(0, 0);
+}
+
+/* QUESTIONS */
+
+const questions = [
+  {
+    question: "Apa hadiah terbesar yang ingin diberikan anak Mama?",
+    correct: "A. Kebahagiaan ❤️",
+    wrong: "B. Uang satu triliun 🗿"
+  },
+  {
+    question: "Siapa sosok yang selalu berharga dalam hidup anak Mama?",
+    correct: "A. Mama ❤️",
+    wrong: "B. Tetangga sebelah 🗿"
+  },
+  {
+    question: "Apakah Mama siap menerima hadiah kecil dari anak Mama?",
+    correct: "A. Tentu saja! ❤️",
+    wrong: "B. Tidak, takut isinya tagihan 🗿"
+  }
+];
+
+let currentQuestion = 0;
+
+const correctBtn = document.getElementById("correct");
+const wrongBtn = document.getElementById("wrong");
+const arena = document.getElementById("arena");
+
+function startGame() {
+  currentQuestion = 0;
+  showQuestion();
+  showPage("game");
+}
+
+/* DISPLAY QUESTION */
+
+function showQuestion() {
+  const q = questions[currentQuestion];
+
+  document.getElementById("number").textContent =
+    `QUESTION 0${currentQuestion + 1} / 03`;
+
+  document.getElementById("question").textContent =
+    q.question;
+
+  correctBtn.textContent = q.correct;
+  wrongBtn.textContent = q.wrong;
+
+  document.getElementById("progress").style.width =
+    (currentQuestion / 3 * 100) + "%";
+
+  document.getElementById("feedback").textContent =
+    "Choose the correct answer.";
+
+  correctBtn.style.left = "4%";
+  correctBtn.style.top = "20%";
+
+  wrongBtn.style.left = "53%";
+  wrongBtn.style.top = "58%";
+}
+
+/* WRONG ANSWER MOVEMENT */
+
+function wrongAnswer() {
+  const maxX = arena.clientWidth - wrongBtn.offsetWidth;
+  const maxY = arena.clientHeight - wrongBtn.offsetHeight;
+
+  let newX;
+  let newY;
+  let attempts = 0;
+
+  do {
+    newX = Math.random() * Math.max(0, maxX);
+    newY = Math.random() * Math.max(0, maxY);
+    attempts++;
+  } while (
+    Math.abs(newX - wrongBtn.offsetLeft) < 65 &&
+    Math.abs(newY - wrongBtn.offsetTop) < 45 &&
+    attempts < 20
+  );
+
+  wrongBtn.style.left = newX + "px";
+  wrongBtn.style.top = newY + "px";
+
+  document.getElementById("feedback").textContent =
+    "Oops! Try again, Mama. 😆";
+}
+
+/* CORRECT ANSWER */
+
+function rightAnswer() {
+  currentQuestion++;
+
+  document.getElementById("progress").style.width =
+    (currentQuestion / 3 * 100) + "%";
+
+  if (currentQuestion < questions.length) {
+    showQuestion();
+
+    document.getElementById("feedback").textContent =
+      "Correct! Next question.";
+  } else {
+    showPage("passed");
+  }
+}
+
+/* LETTER CONTENT */
+
+const message =
+`Dear Mama,
+
+Terima kasih telah menjadi seseorang yang selalu berusaha memberikan yang terbaik.
+
+Mungkin aku tidak selalu bisa mengungkapkan rasa terima kasihku melalui kata-kata.
+
+Aku tahu, tidak semua hal berjalan mudah. Namun, aku berharap suatu hari nanti aku bisa membuat Mama bangga.
+
+Aku mungkin belum bisa memberikan banyak hal sekarang, tetapi aku akan terus berusaha.
+
+Terima kasih untuk semuanya, Ma.
+`;
+
+/* TYPING ANIMATION */
+
+let typingTimer;
+
+function openLetter() {
+  showPage("letter");
+
+  const output = document.getElementById("letterText");
+  const signature = document.getElementById("signature");
+  const next = document.getElementById("letterNext");
+
+  clearInterval(typingTimer);
+
+  output.textContent = "";
+
+  signature.classList.add("hidden");
+  next.classList.add("hidden");
+
+  let i = 0;
+
+  typingTimer = setInterval(() => {
+    output.textContent += message.charAt(i);
+    i++;
+
+    if (i >= message.length) {
+      clearInterval(typingTimer);
+
+      signature.classList.remove("hidden");
+      next.classList.remove("hidden");
+    }
+  }, 38);
+}
+
+/* SYNTHESIZED BACKGROUND MUSIC */
+
+let audioContext = null;
+let musicTimer = null;
+let musicOn = false;
+let noteIndex = 0;
+
+const melody = [
+  261.63, 329.63, 392.00, 329.63,
+  293.66, 349.23, 440.00, 349.23,
+  261.63, 329.63, 392.00, 523.25,
+  440.00, 392.00, 329.63, 293.66
+];
+
+function playNote(freq) {
+  if (!audioContext || !musicOn) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = "triangle";
+  oscillator.frequency.value = freq;
+
+  gain.gain.setValueAtTime(
+    0.0001,
+    audioContext.currentTime
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.07,
+    audioContext.currentTime + 0.04
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,
+    audioContext.currentTime + 1.1
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 1.2);
+}
+
+function toggleMusic() {
+  const btn = document.getElementById("musicBtn");
+
+  if (!audioContext) {
+    audioContext = new (
+      window.AudioContext || window.webkitAudioContext
+    )();
+  }
+
+  if (audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
+  musicOn = !musicOn;
+
+  if (musicOn) {
+    btn.textContent = "♫ MUSIC: ON";
+
+    playNote(melody[noteIndex % melody.length]);
+    noteIndex++;
+
+    musicTimer = setInterval(() => {
+      playNote(melody[noteIndex % melody.length]);
+      noteIndex++;
+    }, 550);
+
+  } else {
+    btn.textContent = "♫ MUSIC: OFF";
+    clearInterval(musicTimer);
+  }
+}
+
+</script>
+
+</body>
+</html>
+
